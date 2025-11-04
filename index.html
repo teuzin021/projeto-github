@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Cadastro</title>
+</head>
+<body>
+  <h1>Cadastro</h1>
+
+  <label for="nome">Nome:</label>
+  <input id="nome" type="text" placeholder="Digite seu nome"><br><br>
+
+  <label for="idade">Idade:</label>
+  <input id="idade" type="number" placeholder="Digite sua idade"><br><br>
+
+  <label for="gosto">O que mais gosta de fazer:</label>
+  <input id="gosto" type="text" placeholder="Ex: jogar, ler, viajar..."><br><br>
+
+  <button onclick="mostra()">Enviar</button>
+  <p id="resultado"></p>
+
+  <script>
+    function mostra() {
+      const nome = document.getElementById('nome').value.trim();
+      const idade = document.getElementById('idade').value.trim();
+      const gosto = document.getElementById('gosto').value.trim();
+      const resultado = document.getElementById('resultado');
+
+      if (nome === '' || idade === '' || gosto === '') {
+        resultado.textContent = 'Por favor, preencha todos os campos.';
+        return;
+      }
+
+      resultado.textContent = 
+        'Olá, ' + nome + '! Você tem ' + idade + ' anos e gosta de ' + gosto + '.';
+    }
+  </script>
+</body>
+</html>
